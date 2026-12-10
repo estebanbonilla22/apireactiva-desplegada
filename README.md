@@ -43,3 +43,22 @@ flyctl deploy
 ## Vercel (no compatible con @vercel/docker)
 
 Vercel no permite ahora la builder `@vercel/docker` para todos los planes. Si tu objetivo es desplegar en Vercel, podrías usar la app de backend en Fly/Railway/Render y tener en Vercel solo frontend. “fly” es la vía rápida y estable para Docker.
+
+
+## Arquitectura y demostración local
+
+```mermaid
+flowchart LR
+  C[HTTP client] --> W[Spring WebFlux]
+  W --> R[Reactive endpoints]
+  R --> S[SSE stream]
+```
+
+Con el contenedor iniciado en local, puedes comprobar las rutas documentadas:
+
+```bash
+curl http://localhost:8081/api/status
+curl -N http://localhost:8081/api/numbers
+```
+
+La segunda solicitud permite observar el flujo SSE. Las URLs de despliegue existentes no se han verificado en vivo.
